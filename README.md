@@ -4,7 +4,7 @@ ESP-IDF firmware for **Seeed XIAO ESP32S3 Sense**: PDM mic → 5-minute WAV chun
 
 Cloud / app spine lives in [PowerScribe](https://github.com/arunbiopower/PowerScribe). **Do not put firmware there.**
 
-## Step 2 status
+## Step 2-3 status
 
 See [`VERDICT.md`](./VERDICT.md) for in-scope vs out-of-scope. This tree is a **compile-ready skeleton** with first-pass modules; some HAL paths need on-desk board validation (documented TODOs).
 
@@ -92,7 +92,8 @@ idf.py fullclean build
    `{"type":"ACK","name":"seg-0001.wav","sha256":"<hex>"}` — device deletes only then.  
    On failure: `{"type":"NACK","name":"...","reason":"checksum_mismatch"}` — file stays listed.
 
-Wi-Fi HTTP upload is **not** in this step.
+7. **(Step 3)** If `/sdcard/powerscribe-upload.json` exists and Wi-Fi connects:  
+   firmware auto-uploads finalized `*.wav` chunks to PowerScribe with strict SHA-256 ACK verification, then deletes after durable accept.
 
 ## Stub vs implemented
 
@@ -106,7 +107,8 @@ Wi-Fi HTTP upload is **not** in this step.
 | SD SPI mount (GPIO 21/7/8/9) | First-pass; soft-fails without card |
 | PDM I2S RX @ 16 kHz | First-pass; soft-fails / silence stub if driver init fails — **TODO(board)** verify Sense slot config |
 | Crash recovery of orphan `.tmp` | TODO |
-| Wi-Fi HTTP, Opus, pairing, bookmark | Out of scope |
+| Wi-Fi HTTP upload (chunk POST + strict ACK + delete-after-accept) | Implemented (config-driven; no secrets committed) |
+| Opus, pairing, bookmark | Out of scope |
 
 ## Protocol reference
 

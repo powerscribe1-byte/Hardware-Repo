@@ -11,6 +11,7 @@
 #include "pdm_capture.h"
 #include "uart_shim.h"
 #include "wav_chunk.h"
+#include "wifi_uploader.h"
 
 static const char *TAG = "main";
 
@@ -107,5 +108,10 @@ void app_main(void)
     xTaskCreate(control_task, "control", 6144, NULL, 4, NULL);
 
     ESP_LOGI(TAG, "bring-up order: USB console → HELLO → (optional) record → LIST/GET/ACK");
-    ESP_LOGI(TAG, "out of scope this step: Wi-Fi HTTP, Opus, pairing, bookmark dual-mode");
+    ESP_LOGI(TAG, "Wi-Fi upload enabled (Step 3): SD scan + SHA-verified POST + delete-after-durable-accept");
+    ESP_LOGI(TAG, "Wi-Fi upload config: /sdcard/powerscribe-upload.json (ssid/password/token/baseUrl/sessionId)");
+    ESP_LOGI(TAG, "still out of scope: Opus, pairing UX, bookmark dual-mode, BLE transport");
+
+    esp_err_t wu = wifi_uploader_start();
+    ESP_LOGI(TAG, "wifi_uploader_start → %s", esp_err_to_name(wu));
 }
