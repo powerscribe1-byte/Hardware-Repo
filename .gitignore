@@ -1,0 +1,20 @@
+# ESP-IDF build artifacts
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/dependencies.lock
+firmware/managed_components/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+*.log
+
+# Secrets — never commit device tokens or local env
+.env
+.env.*
+**/DEVICE_TOKENS*
+**/*secret*
+**/*token*.local*
