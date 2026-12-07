@@ -1,0 +1,13 @@
+{
+  "name": "powerscribe-hw1-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Day-1 UART line-JSON framing for PowerScribe HW1 (no board required)",
+  "scripts": {
+    "test": "node smoke-host-framing.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
